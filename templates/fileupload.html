@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directory Path Input</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Submit a Directory Path</h1>
+        <p>Enter a directory path and submit it to the file loader route.</p>
+
+        <form action="{{ url_for('fileloader.process_directory_path') }}" method="post">
+            <input
+                type="text"
+                id="directory_path"
+                name="directory_path"
+                placeholder="C:\\path\\to\\directory"
+                value="{{ directory_path or '' }}"
+                required
+            >
+            <button type="submit">Submit Path</button>
+            <button type="button" id="clear-directory-path">Clear</button>
+        </form>
+
+        {% if answer %}
+        <div class="answer">
+            <strong>Status:</strong>
+            <p>{{ answer }}</p>
+        </div>
+        {% endif %}
+        {% if status== 'success' %}
+        <div class="status">
+            <p>Documents Processed Successfully! Please go to RAG Prompt to query the document and to get response.</p>
+            <a href="{{ url_for('fileloader.fetchragresponse') }}">Go to RAG Prompt</a>
+        </div>
+        {% endif %}
+    </div>
+    <script>
+        document.getElementById("clear-directory-path").addEventListener("click", function () {
+            document.getElementById("directory_path").value = "";
+        });
+    </script>
+</body>
+</html>

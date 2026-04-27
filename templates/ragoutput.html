@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RAG Prompt</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>RAG Prompt Response</h1>
+        <p><a href="{{ url_for('fileloader.file_upload') }}">Go to File Upload</a></p>
+
+        <form method="post" action="{{ url_for('fileloader.fetchragresponse') }}">
+            <div>
+                <label for="prompt">Enter Prompt</label>
+                <input
+                    type="text"
+                    id="prompt"
+                    name="prompt"
+                    placeholder="Type your prompt here"
+                    value="{{ prompt or '' }}"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="response">Response</label>
+                <textarea
+                    id="response"
+                    name="response"
+                    placeholder="Response will appear here"
+                    readonly
+                >{{ response or '' }}</textarea>
+            </div>
+
+            <div>
+                <button type="submit">Prompt</button>
+                <button type="button" id="clear-form">Clear</button>
+            </div>
+        </form>
+    </div>
+    <script>
+        document.getElementById("clear-form").addEventListener("click", function () {
+            document.getElementById("prompt").value = "";
+            document.getElementById("response").value = "";
+        });
+    </script>
+</body>
+</html>

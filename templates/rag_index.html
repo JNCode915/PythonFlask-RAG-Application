@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple RAG Flask App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1><center> Flask RAG Application</center></h1>
+        <h2>Welcome to the RAG Application</h2>
+        <h2>To get started, please upload your documents</h2>
+        <h2>Supported formats: PDF, DOCX, TXT, CSV, XLSX</h2>
+        <h2>Once you have uploaded the documents, you can ask questions based on the content of those documents.</h2>
+        <br>
+        <br>
+        <p>Click on the link to enter the Directory path to fetch the documents</p>
+        <p><a href="{{ url_for('fileloader.file_upload') }}">Go to File Upload</a></p>
+    </div>
+        
+</body>
+</html>
